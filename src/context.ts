@@ -16,12 +16,7 @@ import { MiniCanvasPattern, type CanvasPatternSource } from "./pattern"
 
 type TextAlign = "start" | "end" | "left" | "right" | "center"
 type TextBaseline =
-  | "top"
-  | "hanging"
-  | "middle"
-  | "alphabetic"
-  | "ideographic"
-  | "bottom"
+  "top" | "hanging" | "middle" | "alphabetic" | "ideographic" | "bottom"
 
 type State = {
   matrix: Matrix
