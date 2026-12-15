@@ -282,10 +282,14 @@ export class MiniCanvasContext {
     if (![x, y, rx, ry, rotation, start, end].every(Number.isFinite)) return
     const tau = 2 * Math.PI
     let delta = end - start
-    if (!ccw) {
-      delta = delta >= tau ? tau : ((delta % tau) + tau) % tau
+    if (Math.abs(delta) >= tau) {
+      // A full turn is a whole circle in either direction; browsers draw one
+      // for both arc(0, 2 * Math.PI, true) and arc(0, -2 * Math.PI).
+      delta = ccw ? -tau : tau
+    } else if (!ccw) {
+      delta = ((delta % tau) + tau) % tau
     } else {
-      delta = -delta >= tau ? -tau : -(((-delta % tau) + tau) % tau)
+      delta = -(((-delta % tau) + tau) % tau)
     }
     const m = this.state.matrix,
       scale = Math.max(Math.hypot(m[0], m[1]), Math.hypot(m[2], m[3])),
